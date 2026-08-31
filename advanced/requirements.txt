@@ -1,0 +1,3 @@
+# Optional — only needed to run advanced/spark_consumer.py (see docs/SETUP.md,
+# "Advanced: Spark"). Not required for the core pipeline.
+pyspark==3.5.1

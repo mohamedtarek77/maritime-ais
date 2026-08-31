@@ -1,0 +1,12 @@
+name: maritime_ais
+version: '1.0'
+config-version: 2
+
+profile: maritime_ais
+
+model-paths: ["models"]
+
+models:
+  maritime_ais:
+    marts:
+      +materialized: table

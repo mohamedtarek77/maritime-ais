@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: public
+    schema: public
+    tables:
+      - name: vessel_positions
+      - name: anomalies
+
+models:
+  - name: hourly_vessel_activity
+    description: "Hourly count of distinct vessels and average speed, used for traffic trend charts."
+    columns:
+      - name: activity_hour
+        description: "Hour bucket (truncated timestamp)."
+      - name: distinct_vessels
+        description: "Number of unique MMSIs seen in that hour."
+      - name: avg_speed_knots
+        description: "Average reported speed across all messages in that hour."

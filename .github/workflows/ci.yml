@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test dependencies
+        # Deliberately NOT installing the full requirements.txt here.
+        # data_quality.py and anomaly_detector.py are pure functions with zero
+        # external dependencies by design (see README, "Where transformation
+        # logic lives") — that's exactly what makes them fast and reliable to
+        # test in CI without spinning up Kafka, Postgres, or Spark.
+        run: pip install pytest
+
+      - name: Install ML test dependencies
+        run: pip install pandas scikit-learn python-dotenv psycopg2-binary
+
+      - name: Run unit tests
+        run: pytest tests/ -v
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ruff
+        run: pip install ruff
+
+      - name: Lint (non-blocking)
+        # continue-on-error so a style nit never blocks a portfolio demo —
+        # but it still shows up as an annotation on the PR, which is the point.
+        run: ruff check . --exit-zero

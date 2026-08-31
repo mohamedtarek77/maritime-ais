@@ -1,0 +1,13 @@
+# Copy this to ~/.dbt/profiles.yml (not committed — contains credentials)
+maritime_ais:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('POSTGRES_HOST', 'localhost') }}"
+      port: "{{ env_var('POSTGRES_PORT', '5432') | as_number }}"
+      user: "{{ env_var('POSTGRES_USER', 'ais_user') }}"
+      password: "{{ env_var('POSTGRES_PASSWORD', 'ais_password') }}"
+      dbname: "{{ env_var('POSTGRES_DB', 'maritime_ais') }}"
+      schema: public
+      threads: 4

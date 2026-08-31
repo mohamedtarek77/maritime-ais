@@ -1,0 +1,125 @@
+# =========================================================================
+# 🛑 PROJECT-SPECIFIC / SETUP FILES
+# =========================================================================
+setup.*
+setup/
+
+# =========================================================================
+# 🔑 SECRETS & ENVIRONMENT VARIABLES (Never commit these!)
+# =========================================================================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.cert
+*.p12
+
+# =========================================================================
+# 📦 DEPENDENCIES & PACKAGE MANAGERS
+# =========================================================================
+node_modules/
+jspm_packages/
+web_modules/
+.pnp/
+.pnp.js
+
+# Python dependencies
+venv/
+.venv/
+env/
+.env/
+ENV/
+bin/
+lib/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# =========================================================================
+# 🚀 BUILD OUTS & LIBS (Compiled code / temporary build files)
+# =========================================================================
+build/
+dist/
+out/
+target/
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
+*.jar
+*.war
+*.ear
+
+# =========================================================================
+# 📝 LOGS & RUNTIME DATA
+# =========================================================================
+*.log
+logs/
+*.pid
+*.seed
+*.pid.lock
+
+# =========================================================================
+# 💻 OPERATING SYSTEM FILES
+# =========================================================================
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.Trashes
+VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.lnk
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+
+# =========================================================================
+# 🛠️ IDEs, CODE EDITORS & TOOLS
+# =========================================================================
+# VS Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
+
+# IntelliJ / WebStorm / PyCharm
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Text editors
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.bak

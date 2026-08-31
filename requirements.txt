@@ -1,0 +1,22 @@
+kafka-python-ng==2.2.3
+psycopg2-binary==2.9.9
+fastapi==0.111.0
+uvicorn==0.30.1
+streamlit==1.36.0
+pandas==2.2.2
+pydeck==0.9.1
+python-dotenv==1.0.1
+pytest==8.2.2
+websockets==12.0
+
+# Transformation layer (dbt) — safe to install in the same venv
+dbt-core==1.8.2
+dbt-postgres==1.8.2
+
+# ML layer (Isolation Forest anomaly detection, ml/dark_vessel_isolation_forest.py)
+scikit-learn==1.5.1
+
+# NOTE: Apache Airflow is NOT listed here on purpose — it has strict,
+# version-pinned dependencies that can conflict with the packages above.
+# Install it in its own virtual environment following the README's
+# "Running Airflow for real" section.
