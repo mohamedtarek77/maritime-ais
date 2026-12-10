@@ -123,3 +123,4 @@ ehthumbs_vista.db
 *.sln
 *.swp
 *.bak
+*:Zone.Identifier
