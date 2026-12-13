@@ -27,6 +27,13 @@ services:
       KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    # NEW: lets other services wait until Kafka actually accepts connections
+    healthcheck:
+      test: ["CMD-SHELL", "kafka-topics --bootstrap-server localhost:9092 --list"]
+      interval: 10s
+      timeout: 10s
+      retries: 15
+      start_period: 30s
 
   postgres:
     image: postgres:16
@@ -62,8 +69,10 @@ services:
       context: .
       dockerfile: producer/Dockerfile
     restart: unless-stopped
+    # CHANGED: wait for Kafka to be healthy, not just started
     depends_on:
-      - kafka
+      kafka:
+        condition: service_healthy
     environment:
       KAFKA_BOOTSTRAP_SERVERS: kafka:29092
       KAFKA_TOPIC: ais_raw
@@ -73,9 +82,10 @@ services:
       context: .
       dockerfile: consumer/Dockerfile
     restart: unless-stopped
+    # CHANGED: wait for Kafka to be healthy, not just started
     depends_on:
       kafka:
-        condition: service_started
+        condition: service_healthy
       postgres:
         condition: service_healthy
     environment:

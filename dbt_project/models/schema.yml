@@ -1,0 +1,31 @@
+version: 2
+
+sources:
+  - name: ais
+    schema: public
+    tables:
+      - name: YOUR_POSITIONS_TABLE
+        loaded_at_field: event_time      # your timestamp column
+        freshness:
+          warn_after: {count: 10, period: minute}
+          error_after: {count: 30, period: minute}
+        columns:
+          - name: mmsi
+            tests: [not_null]
+          - name: latitude
+            tests:
+              - not_null
+              - dbt_utils.accepted_range: {min_value: -90, max_value: 90}
+          - name: longitude
+            tests:
+              - not_null
+              - dbt_utils.accepted_range: {min_value: -180, max_value: 180}
+
+models:
+  - name: YOUR_HOURLY_KPI_MODEL
+    columns:
+      - name: hour
+        tests: [not_null]
+      - name: vessel_count
+        tests:
+          - dbt_utils.accepted_range: {min_value: 0}
