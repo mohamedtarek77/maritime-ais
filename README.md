@@ -6,6 +6,7 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)
 
 An end-to-end data engineering pipeline that ingests live vessel positions, cleans and stores them, and automatically flags vessels that **"go dark"**, a real-world signal used to catch smuggling, sanctions evasion and illegal fishing.
+<<<<<<< HEAD
 
 It is built around the problem port and logistics operators solve every day: **real-time visibility of vessel traffic.**
 
@@ -16,6 +17,12 @@ It is built around the problem port and logistics operators solve every day: **r
 <!-- TODO: once deployed / recorded, add the links here:
 **[▶ Live demo](URL)** · **[3-minute walkthrough](URL)** · **[Design decisions](docs/DESIGN.md)**
 -->
+=======
+
+It is built around the problem port and logistics operators solve every day: **real-time visibility of vessel traffic.**
+
+
+>>>>>>> 4e0f2cd (v2)
 
 ## 🎯 At a glance
 
